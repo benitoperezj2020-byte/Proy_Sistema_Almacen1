@@ -1,0 +1,29 @@
+
+<configuration>
+    <!-- Salida por consola estándar con colores -->
+    <appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- Archivo físico para registrar auditorías críticas de transacciones de inventario -->
+    <appender name="FILE" class="ch.qos.logback.core.FileAppender">
+        <file>${user.home}/logs/almacen_movimientos.log</file>
+        <append>true</append>
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss} [%level] - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- Niveles de Log asignados -->
+    <root level="INFO">
+        <appender-ref ref="STDOUT" />
+    </root>
+    
+    <!-- Logger específico para auditoría de movimientos -->
+    <logger name="com.almacen.movimientos" level="DEBUG" additivity="false">
+        <appender-ref ref="FILE"/>
+        <appender-ref ref="STDOUT"/>
+    </logger>
+</configuration>

@@ -1,0 +1,13 @@
+
+<property name="hibernate.connection.provider_class">org.hibernate.hikaricp.internal.HikariCPConnectionProvider</property>
+<property name="hibernate.hikari.maximumPoolSize">15</property>
+<property name="hibernate.hikari.minimumIdle">5</property>
+<property name="hibernate.hikari.idleTimeout">300000</property> <!-- 5 minutos -->
+<property name="hibernate.hikari.connectionTimeout">20000</property> <!-- 20 segundos -->
+<property name="hibernate.hikari.maxLifetime">1800000</property> <!-- 30 minutos -->
+
+<!-- Datos de acceso a Postgres -->
+<property name="hibernate.connection.driver_class">org.postgresql.Driver</property>
+<property name="hibernate.connection.url">jdbc:postgresql://localhost:5432/sistema_almacen</property>
+<property name="hibernate.connection.username">postgres</property>
+<property name="hibernate.connection.password">tu_password</property>

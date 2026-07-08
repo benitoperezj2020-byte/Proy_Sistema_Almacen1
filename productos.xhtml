@@ -1,0 +1,19 @@
+
+<p:dataTable var="prod" value="#{productoController.lazyModel}" paginator="true" rows="10"
+             lazy="true" dynamic="true"
+             paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+             rowsPerPageTemplate="5,10,15">
+    
+    <p:column headerText="ID" sortBy="#{prod.id}">
+        <h:outputText value="#{prod.id}" />
+    </p:column>
+    
+    <!-- Filtro por texto en el Nombre -->
+    <p:column headerText="Nombre" sortBy="#{prod.nombre}" filterBy="#{prod.nombre}" filterMatchMode="contains">
+        <h:outputText value="#{prod.nombre}" />
+    </p:column>
+    
+    <p:column headerText="Cantidad">
+        <h:outputText value="#{prod.cantidad}" />
+    </p:column>
+</p:dataTable>
